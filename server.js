@@ -17,7 +17,7 @@ try {
   await connectMongo();
   // The cache is optional: the API keeps working (uncached) without Redis.
   connectRedis().catch((err) =>
-    console.error("Redis no disponible, continuando sin caché:", err.message)
+    console.error("Redis no disponible, continuando sin caché:", err.message),
   );
 
   const server = app.listen(PORT, () => {

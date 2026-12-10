@@ -6,7 +6,11 @@ process.env.RATE_LIMIT_MAX = "3";
 process.env.CORS_ORIGIN = "https://allowed.example";
 
 mock.module("../config/redis.js", {
-  defaultExport: { get: async () => null, setEx: async () => {}, del: async () => {} },
+  defaultExport: {
+    get: async () => null,
+    setEx: async () => {},
+    del: async () => {},
+  },
 });
 mock.module("../models/event-model.js", {
   defaultExport: { findAll: async () => [] },
@@ -33,8 +37,13 @@ test("CORS only allows configured origins", async () => {
   const ok = await request(app)
     .get("/health")
     .set("Origin", "https://allowed.example");
-  assert.equal(ok.headers["access-control-allow-origin"], "https://allowed.example");
-  const bad = await request(app).get("/health").set("Origin", "https://evil.example");
+  assert.equal(
+    ok.headers["access-control-allow-origin"],
+    "https://allowed.example",
+  );
+  const bad = await request(app)
+    .get("/health")
+    .set("Origin", "https://evil.example");
   assert.equal(bad.headers["access-control-allow-origin"], undefined);
 });
 

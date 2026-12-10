@@ -9,9 +9,8 @@ const redisMock = {
 };
 
 mock.module("../config/redis.js", { defaultExport: redisMock });
-const { cache, invalidateCache } = await import(
-  "../middlewares/cache-middleware.js"
-);
+const { cache, invalidateCache } =
+  await import("../middlewares/cache-middleware.js");
 
 const makeRes = () => {
   const res = { body: undefined };

@@ -15,7 +15,7 @@ app.use(
     origin: process.env.CORS_ORIGIN
       ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim())
       : "*",
-  })
+  }),
 );
 
 // Registered before the rate limiter so probes are never throttled.
@@ -29,7 +29,7 @@ app.use(
     limit: Number(process.env.RATE_LIMIT_MAX) || 100,
     standardHeaders: "draft-7",
     legacyHeaders: false,
-  })
+  }),
 );
 
 app.use(express.json());

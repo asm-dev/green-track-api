@@ -1,7 +1,10 @@
 import redisClient from "../config/redis.js";
 
 const warn = (action, err) =>
-  console.error(`Cache ${action} failed, continuing without cache:`, err.message);
+  console.error(
+    `Cache ${action} failed, continuing without cache:`,
+    err.message,
+  );
 
 // Redis is an optimisation only: any failure falls through to the database.
 export const cache =

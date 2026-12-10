@@ -21,7 +21,7 @@ test("validate rejects invalid body with 400 and field details", () => {
   validate({ body: signupSchema })(
     { body: { eventId: "1", name: "Ana", email: "nope" } },
     res,
-    () => (next = true)
+    () => (next = true),
   );
   assert.equal(res.statusCode, 400);
   assert.equal(res.body.details[0].field, "email");
