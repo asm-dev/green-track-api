@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
-    "test": "node --test --experimental-test-module-mocks"
+    "test": "node --test --experimental-test-module-mocks",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
@@ -21,13 +25,24 @@
   },
   "homepage": "https://github.com/asm-dev/green-track-api#readme",
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "mongoose": "^8.15.1",
     "pg": "^8.16.0",
     "pg-hstore": "^2.3.4",
     "redis": "^5.1.1",
     "sequelize": "^6.37.7",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "supertest": "^7.3.2"
   }
 }

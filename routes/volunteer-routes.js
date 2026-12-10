@@ -9,7 +9,7 @@ const router = Router();
 router.get(
   "/:eventId",
   validate({ params: eventIdParam }),
-  volunteerCtrl.getVolunteers
+  volunteerCtrl.getVolunteers,
 );
 router.post("/", validate({ body: signupSchema }), volunteerCtrl.signup);
 

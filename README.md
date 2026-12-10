@@ -39,24 +39,28 @@ green-track/
 2. Create your `.env` file. I recommend copying the example: `cp .env.example .env`.
 3. Build the images and start the database and cache containers: `docker compose up -d`.
 4. Run the API with `npm run dev`.
-5. (*Optional*) You can easily test the API in Postman by importing `docs/postman_collection.json` as a collection.
+5. (_Optional_) You can easily test the API in Postman by importing `docs/postman_collection.json` as a collection.
 
 ![image](https://github.com/user-attachments/assets/dd8e3cd2-4f5b-4730-bf98-3d6489db52dd)
 
-
 ### Available endpoints
 
-| Resource     | Method | Endpoint               | Description                                                    |
-| ------------ | ------ | ---------------------- | -------------------------------------------------------------- |
-| Reports      | GET    | `/reports`             | Get all reports                                                |
-|              | GET    | `/reports/active`      | Get active reports (cached with Redis)                         |
-|              | POST   | `/reports`             | Create a new report                                            |
-|              | PUT    | `/reports/:id`         | Update a report's status                                       |
-|              | DELETE | `/reports/:id`         | Delete a report                                                |
-| Events       | GET    | `/events/upcoming`     | Get upcoming litter cleanup events (cached)                    |
-|              | POST   | `/events`              | Create a new event                                             |
-| Volunteers   | GET    | `/volunteers/:eventId` | Get volunteers registered for an event                         |
-|              | POST   | `/volunteers`          | Register a volunteer for an event                              |
+| Resource   | Method | Endpoint               | Description                                 |
+| ---------- | ------ | ---------------------- | ------------------------------------------- |
+| Reports    | GET    | `/reports`             | Get all reports                             |
+|            | GET    | `/reports/active`      | Get active reports (cached with Redis)      |
+|            | POST   | `/reports`             | Create a new report                         |
+|            | PUT    | `/reports/:id`         | Update a report's status                    |
+|            | DELETE | `/reports/:id`         | Delete a report                             |
+| Events     | GET    | `/events/upcoming`     | Get upcoming litter cleanup events (cached) |
+|            | POST   | `/events`              | Create a new event                          |
+| Health     | GET    | `/health`              | Liveness check (not rate limited)           |
+| Volunteers | GET    | `/volunteers/:eventId` | Get volunteers registered for an event      |
+|            | POST   | `/volunteers`          | Register a volunteer for an event           |
+
+### Scripts
+
+`npm test` (tests), `npm run lint` (ESLint), `npm run format` / `npm run format:check` (Prettier). The cache fails open: if Redis is unavailable, requests are served from the databases. Optional env vars: `CORS_ORIGIN`, `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX`.
 
 ## Development notes
 

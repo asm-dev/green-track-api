@@ -8,6 +8,6 @@ const VolunteerSignupSchema = new mongoose.Schema({
 
 const VolunteerSignup = mongoose.model(
   "VolunteerSignup",
-  VolunteerSignupSchema
+  VolunteerSignupSchema,
 );
 export default VolunteerSignup;
