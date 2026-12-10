@@ -1,4 +1,5 @@
 import { invalidateCache } from "../middlewares/cache-middleware.js";
+import { Op } from "sequelize";
 import Event from "../models/event-model.js";
 
 export const getUpcoming = async (req, res) => {
@@ -6,7 +7,7 @@ export const getUpcoming = async (req, res) => {
   const events = await Event.findAll({
     where: {
       date: {
-        [Event.sequelize.Op.gt]: now,
+        [Op.gt]: now,
       },
     },
     order: [["date", "ASC"]],
@@ -16,13 +17,7 @@ export const getUpcoming = async (req, res) => {
 };
 
 export const create = async (req, res) => {
-  try {
-    const event = await Event.create(req.body);
-    await invalidateCache(["/events/upcoming"]);
-    res.status(201).json(event);
-  } catch (err) {
-    res
-      .status(400)
-      .json({ error: "Los datos no son válidos", details: err.message });
-  }
+  const event = await Event.create(req.body);
+  await invalidateCache(["/events/upcoming"]);
+  res.status(201).json(event);
 };
