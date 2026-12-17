@@ -10,6 +10,13 @@ const client = createClient({
   },
 });
 
-client.connect().catch(console.error);
+// Without a listener, connection errors would crash the process.
+client.on("error", (err) => console.error("Redis error:", err.message));
+
+export const connectRedis = () => client.connect();
+
+export const disconnectRedis = async () => {
+  if (client.isOpen) await client.quit();
+};
 
 export default client;
